@@ -42,8 +42,8 @@ The server reads credentials from environment variables:
 | -------------------------- | -------- | ------------------------------------------------- |
 | `DATAGRAPHS_PROJECT_ID`    | Yes      | Your Data Graphs project ID                       |
 | `DATAGRAPHS_API_KEY`       | Yes      | API key for authentication                        |
-| `DATAGRAPHS_CLIENT_ID`     | For GQL  | OAuth client ID (required for `graph_search`)     |
-| `DATAGRAPHS_CLIENT_SECRET` | For GQL  | OAuth client secret (required for `graph_search`) |
+| `DATAGRAPHS_CLIENT_ID`     | For GQL and document search | OAuth client ID (required for `graph_search` and `get_relevant_documents`)     |
+| `DATAGRAPHS_CLIENT_SECRET` | For GQL and document search | OAuth client secret (required for `graph_search` and `get_relevant_documents`) |
 
 ## MCP Client Setup
 
@@ -141,6 +141,16 @@ Execute a GQL graph query against the knowledge graph. Requires `DATAGRAPHS_CLIE
 | Parameter | Type   | Description                                          |
 | --------- | ------ | ---------------------------------------------------- |
 | `query`   | string | GQL query, e.g. `MATCH (n:Person) RETURN n LIMIT 10` |
+
+### get_relevant_documents
+
+Semantic search over the project's vector index of concepts and ingested documents. Returns excerpts ranked by similarity, each as `{ id, score, document }`, where `id` is the source URN and `score` is the cosine similarity (higher is more relevant). Requires `DATAGRAPHS_CLIENT_ID` and `DATAGRAPHS_CLIENT_SECRET`, and a project with AI enabled.
+
+| Parameter | Type   | Description                                                                       |
+| --------- | ------ | --------------------------------------------------------------------------------- |
+| `query`   | string | Natural-language phrase describing what to find                                   |
+| `limit`   | number | Maximum number of excerpts to return, 1–100 (default 20)                          |
+| `filter`  | string | NQL filter over indexed document fields, e.g. `type:Article,status:-Draft`. Equals and not-equals (`-`) only |
 
 ### search_transactions
 

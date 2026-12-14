@@ -177,6 +177,48 @@ export function registerTools(server, getClient) {
   );
 
   server.registerTool(
+    "get_relevant_documents",
+    {
+      description:
+        "Semantic search over a vector database of indexed content. Returns text excerpts ranked by similarity to the query, each with the id (URN) of its source, which get_concept can fetch, and a score (cosine similarity; higher is more relevant). " +
+        "The index holds natural-language renderings of knowledge-graph concepts as well as ingested documents. " +
+        "Use it for discovery and fuzzy matching when you do not know what exists or how it is structured; write the query as a natural-language phrase, not a single keyword. " +
+        "Do not use it for exact field values, counts or filtered lists: use search_concepts or graph_search for those. " +
+        "Requires client credentials (DATAGRAPHS_CLIENT_ID and DATAGRAPHS_CLIENT_SECRET).",
+      inputSchema: {
+        query: z
+          .string()
+          .min(1)
+          .describe(
+            'Natural-language phrase describing what to find (e.g. "environmental impact of deforestation")'
+          ),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(100)
+          .optional()
+          .describe("Maximum number of excerpts to return (default 20)"),
+        filter: z
+          .string()
+          .optional()
+          .describe(
+            'NQL filter over the indexed document fields (e.g. "type:Article,status:-Draft"). A comma is AND, a pipe "|" is OR, a "-" before the value is not-equals. Only equals and not-equals are supported'
+          ),
+      },
+      annotations: { readOnlyHint: true },
+    },
+    handle(async (client, { query, limit, filter }) => {
+      const result = await client.documents.search({
+        query,
+        contextSize: limit,
+        filter,
+      });
+      return toResult(result);
+    })
+  );
+
+  server.registerTool(
     "search_transactions",
     {
       description: "Search the transaction/audit log for the project",
@@ -237,7 +279,7 @@ function toError(error) {
 
   if (error.constructor?.name === "ConfigurationError") {
     message +=
-      "\n\nRequired environment variables: DATAGRAPHS_PROJECT_ID, DATAGRAPHS_API_KEY. GQL queries also require DATAGRAPHS_CLIENT_ID and DATAGRAPHS_CLIENT_SECRET.";
+      "\n\nRequired environment variables: DATAGRAPHS_PROJECT_ID, DATAGRAPHS_API_KEY. GQL queries and document search also require DATAGRAPHS_CLIENT_ID and DATAGRAPHS_CLIENT_SECRET.";
   } else if (error.statusCode) {
     message = `API Error ${error.statusCode} ${error.statusText || ""}`;
     if (error.json) {
