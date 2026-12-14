@@ -198,7 +198,7 @@ export function registerTools(server, getClient) {
           .min(1)
           .max(100)
           .optional()
-          .describe("Maximum number of excerpts to return (default 20)"),
+          .describe("Maximum number of excerpts to return (default 10)"),
         filter: z
           .string()
           .optional()

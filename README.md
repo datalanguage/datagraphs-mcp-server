@@ -149,7 +149,7 @@ Semantic search over the project's vector index of concepts and ingested documen
 | Parameter | Type   | Description                                                                       |
 | --------- | ------ | --------------------------------------------------------------------------------- |
 | `query`   | string | Natural-language phrase describing what to find                                   |
-| `limit`   | number | Maximum number of excerpts to return, 1–100 (default 20)                          |
+| `limit`   | number | Maximum number of excerpts to return, 1–100 (default 10)                          |
 | `filter`  | string | NQL filter over indexed document fields, e.g. `type:Article,status:-Draft`. Equals and not-equals (`-`) only |
 
 ### search_transactions
