@@ -139,7 +139,8 @@ export function generateInstructions(schema) {
   parts.push("");
   parts.push(
     "Use search_concepts to find data, get_concept to fetch details by URN, " +
-      "get_model for the full schema, and graph_search for complex relationship queries (GQL/Cypher syntax)."
+      "get_model for the full schema, graph_search for complex relationship queries (GQL/Cypher syntax), " +
+      "and get_relevant_documents for semantic discovery across indexed content."
   );
 
   return parts.join("\n");
@@ -150,6 +151,7 @@ function fallbackInstructions() {
     "This MCP server provides access to a Data Graphs knowledge graph. " +
     "Use list_datasets to discover available data, search_concepts to search, " +
     "get_concept to fetch by URN, get_model to understand the schema, " +
-    "and graph_search for complex relationship queries."
+    "graph_search for complex relationship queries, " +
+    "and get_relevant_documents for semantic discovery across indexed content."
   );
 }

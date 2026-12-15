@@ -11,7 +11,7 @@
   },
   "scripts": {
     "start": "node src/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run"
   },
   "keywords": [
     "mcp",
@@ -22,7 +22,10 @@
   "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
-    "@datalanguage/datagraphs-client": "1.0.21",
+    "@datalanguage/datagraphs-client": "1.0.23",
     "@modelcontextprotocol/sdk": "^1.29.0"
+  },
+  "devDependencies": {
+    "vitest": "4.1.12"
   }
 }
