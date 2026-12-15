@@ -22,7 +22,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
-    "@datalanguage/datagraphs-client": "1.0.21",
+    "@datalanguage/datagraphs-client": "1.0.23",
     "@modelcontextprotocol/sdk": "^1.29.0"
   },
   "devDependencies": {
